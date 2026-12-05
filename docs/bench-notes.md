@@ -2,18 +2,22 @@
 
 ## Sensor bring-up
 
-An earlier capacitive-sensing version used MPR121 hardware. The current six-channel design uses a CAP1206 and ESP32-C3 SuperMini.
+The first capacitive-sensing version used an MPR121. The later design uses a CAP1206 and an ESP32-C3 SuperMini.
 
-During CAP1206 testing, CS4 and CS5 initially failed to respond. Register checks showed general analog calibration failure (`0x02 = 0x20`) and CS4/CS5 flags (`0x26 = 0x18`). Recalibration and later diagnostic checks showed the faults cleared, all six sensing inputs enabled (`0x21 = 0x3F`) and the electrodes responding.
+CS4 and CS5 initially failed to respond. The register readings during debugging were:
 
-A separate [diagnostic sketch](../firmware/CapPad_C3_Diagnostics/CapPad_C3_Diagnostics.ino) is included because reading the signed deltas and CAP1206 status registers was more useful for bring-up than watching the cursor alone.
+| Register | Value | Observation |
+| --- | --- | --- |
+| 0x02 | 0x20 | General analog calibration failure |
+| 0x26 | 0x18 | CS4 and CS5 calibration flags |
+| 0x21 | 0x3F | All six inputs enabled after recovery |
 
-## Final wiring and firmware
+Recalibration cleared the faults and all six electrodes responded. The [diagnostic sketch](../firmware/CapPad_C3_Diagnostics/CapPad_C3_Diagnostics.ino) is kept separately for checking signed channel deltas and sensor registers.
 
-The ESP32-C3 SuperMini communicates with the sensor over SDA GPIO3 and SCL GPIO2; ALERT# is wired to GPIO4. The final action mapping is CS1 left-click, CS2 left, CS3 down, CS4 up, CS5 right, CS6 right-click.
+## Final assembly
 
-The [main BLE sketch](../firmware/CapPad_C3_BLE_Mouse/CapPad_C3_BLE_Mouse.ino) is the exact December 2 version loaded on the working prototype. Its normal operation does not use serial commands. After pairing, calibration and a brief idle period, it automatically sends BLE HID movement and click events.
+SDA is GPIO3, SCL is GPIO2 and ALERT# is GPIO4. The final pad mapping and build instructions are in the [main README](../README.md).
 
-## Assembled prototype
+The December 2 BLE mouse firmware automatically arms after pairing, calibration and a brief idle interval. Serial commands are only for debugging.
 
-The electrode assembly was sandwiched between two aligner-plastic layers in a retainer-shaped form. The builder reported successfully controlling a laptop cursor with this assembly during an oral-cavity functional test. The result demonstrates feasibility but does not establish measured accuracy, service life or intraoral safety.
+The retainer-shaped assembly was made with two aligner-plastic layers. Successful cursor control was reported during an oral-cavity functional test. See the [demonstration record](functional-demonstration.md) for its scope and limitations.
