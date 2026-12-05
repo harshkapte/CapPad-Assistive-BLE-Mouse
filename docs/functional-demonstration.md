@@ -1,9 +1,9 @@
 # Functional demonstration
 
-**December 2026 — CapPad tongue-operated BLE mouse**
+December 2026
 
-The builder reported successful cursor control during an oral-cavity test of the retainer-shaped assembly. The system used six copper electrodes connected to a CAP1206 sensor and an ESP32-C3 SuperMini. The ESP32-C3 appeared to the laptop as a Bluetooth LE HID mouse.
+Successful laptop cursor control was reported during an oral-cavity test of the assembled CapPad prototype. Six copper electrodes were connected to a CAP1206 and ESP32-C3 SuperMini. The laptop recognized the ESP32-C3 as a BLE HID mouse.
 
-The sensor assembly was enclosed between two layers of aligner plastic. The Gerber/drill ZIP identified as the fabrication package for the built PCB is included in [hardware/fabrication](../hardware/fabrication/).
+The electrodes were enclosed between two layers of aligner plastic. The reported fabrication export for the board is in [hardware/fabrication](../hardware/fabrication/).
 
-This confirms a **working proof of concept for BLE cursor control** in the described test. It is not a controlled accuracy study or a determination that the enclosure, materials, power system, or electrical isolation are suitable for repeated intraoral use. No quantitative performance figures are claimed.
+This was a functional test, not a controlled accuracy or safety study. No quantitative performance data is available. The enclosure, materials, electrical insulation and power system have not been qualified for repeated intraoral use.
