@@ -1,21 +1,48 @@
 # Hardware
 
-The prototype uses a CAP1206 six-channel capacitive touch sensor, an ESP32-C3 SuperMini, six copper sensing electrodes, and a retainer-shaped electrode carrier.
+Parts: CAP1206 sensor on a small custom PCB, ESP32-C3 SuperMini, six copper pads, and a
+retainer-shaped carrier made from two layers of aligner plastic.
+
+## Wiring
 
 | CAP1206 | ESP32-C3 |
 | --- | --- |
 | SDA | GPIO3 |
 | SCL | GPIO2 |
-| ALERT# (active LOW) | GPIO4 |
-| VDD | Regulated 3.3 V |
+| ALERT# | GPIO4 |
+| VDD | 3.3 V (regulated) |
 | GND | GND |
+| CS1–CS6 | the six pads |
 
-The CAP1206 seven-bit I2C address is `0x28`. CS1–CS6 are wired to the six electrodes. ALERT# is open drain and needs a pull-up. The I2C lines also need suitable pull-ups; GPIO2 must not be held low during ESP32-C3 boot.
+- CAP1206 I2C address is `0x28` (7-bit).
+- SDA, SCL and ALERT# (open-drain) all need pull-ups.
+- GPIO2 is a boot strapping pin, so SCL can't be held low at reset.
 
-## Fabrication package
+## PCB
 
-The [Gerber/drill ZIP](fabrication/FAB_GERBERS_FINAL.zip) contains the reported fabrication export used for the physical CAP1206 board. The archive includes a two-copper-layer stack-up, solder masks, silkscreen, board outline and drill data; see [archive inventory](fabrication/README.md).
+[`fabrication/FAB_GERBERS_FINAL.zip`](fabrication/FAB_GERBERS_FINAL.zip) is the reported Gerber +
+drill export used for the board in the prototype. Exported from KiCad 10.0.8 on 2026-11-11.
 
-These are **manufacturing output files**, not an editable KiCad design. The source schematic/PCB has not been included because the specific project revision matching the assembled board has not been independently confirmed. The ZIP should be checked with the intended PCB manufacturer before any repeat order.
+- 2-layer FR4, 1.6 mm
+- About 22.4 × 17.6 mm (from the job file, not measured)
 
-The retainer assembly has not been qualified for repeated intraoral use by materials, ingress-resistance or electrical safety testing.
+Inside the zip (`FAB_GERBERS_FINAL/`):
+
+| File | Layer |
+| --- | --- |
+| `CapPad-TopLayer.gtl` | Top copper |
+| `CapPad-BottomLayer.gbl` | Bottom copper |
+| `CapPad-TopSolderMaskLayer.gts` | Top mask |
+| `CapPad-BottomSolderMaskLayer.gbs` | Bottom mask |
+| `CapPad-TopSilkLayer.gto` | Top silk |
+| `CapPad-BottomSilkLayer.gbo` | Bottom silk |
+| `CapPad-TopPasteMaskLayer.gtp` | Top paste |
+| `CapPad-BoardOutLine.gm1` | Outline |
+| `CapPad.drl` | Drill (Excellon) |
+| `CapPad-job.gbrjob` | Job file / stack-up |
+
+SHA-256: `bed9c1ec9e1c7773030571efdbc190c13da8e5b19ab74878903c41be1203be14`
+
+The KiCad project, schematic and BOM aren't in the repo yet. I haven't confirmed which
+revision of the KiCad files matches the board that was made. If you want to order this
+board, confirm the design revision, ERC/DRC, stack-up, hole sizes and manufacturer requirements first. The archive has not been independently matched to the physical board.
