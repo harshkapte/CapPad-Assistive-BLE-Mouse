@@ -1,0 +1,22 @@
+# Local Arduino / IDE files
+.vscode/
+.idea/
+*.code-workspace
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Arduino temporary output
+build/
+.cache/
+*.elf
+*.bin
+*.map
+*.hex
+
+# Secrets and local config
+.env
+.env.*
+secrets.h
+credentials.h

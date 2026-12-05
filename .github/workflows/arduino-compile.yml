@@ -1,0 +1,49 @@
+name: ESP32-C3 firmware build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'firmware/**'
+      - 'tests/test_firmware_config.py'
+      - '.github/workflows/arduino-compile.yml'
+  pull_request:
+    paths:
+      - 'firmware/**'
+      - 'tests/test_firmware_config.py'
+      - '.github/workflows/arduino-compile.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check sensor mapping and automatic BLE operation
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install ESP32 platform
+        run: |
+          arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core install esp32:esp32@3.3.7 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+
+      - name: Install BLE libraries
+        run: |
+          arduino-cli lib update-index
+          arduino-cli lib install "NimBLE-Arduino@2.3.8"
+          arduino-cli lib install "HijelHID_BLEMouse@0.1.0"
+
+      - name: Compile CAP1206 diagnostic sketch
+        run: arduino-cli compile --warnings all --fqbn esp32:esp32:esp32c3 firmware/CapPad_C3_Diagnostics
+
+      - name: Compile BLE mouse sketch
+        run: arduino-cli compile --warnings all --fqbn esp32:esp32:esp32c3 firmware/CapPad_C3_BLE_Mouse
